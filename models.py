@@ -4,7 +4,7 @@ import datetime
 db = SQLAlchemy()
 
 class Alumnos(db.Model):
-    __tablename__ = 'alumno'   # ojo: debe ser con doble guión bajo
+    __tablename__ = 'alumnos'   # ojo: debe ser con doble guión bajo
 
     id = db.Column(db.Integer, primary_key=True)
     nombre = db.Column(db.String(50))

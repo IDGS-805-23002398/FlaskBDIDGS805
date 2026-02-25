@@ -2,55 +2,57 @@
 {% block container %}
 {% import "_macros.html" as macros %}
 
-<div class="max-w-md mx-auto mt-10">
-    <h2 class="text-2xl font-bold mb-6 text-heading text-center">Registrar Nuevo Alumno</h2>
+<div class="container mx-auto mt-10 px-4">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">
+            Lista de Alumnos Registrados
+        </h2>
 
-    <form method="POST" action="{{ url_for('alumnos') }}" class="max-w-md mx-auto">
-        
-        {{ form.csrf_token }}
+        <a href="{{ url_for('alumnos') }}"
+           class="text-white bg-blue-600 hover:bg-blue-700 font-medium rounded-lg text-sm px-5 py-2.5 transition">
+            + Registrar Nuevo
+        </a>
+    </div>
 
-        <div class="relative z-0 w-full mb-5 group">
-            {{ form.nombre(id="floating_first_name", class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer", placeholder=" ") }}
-            <label for="floating_first_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Nombre</label>
-            
-            {% if form.nombre.errors %}
-                {% for error in form.nombre.errors %}
-                    <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
+        <table class="w-full text-sm text-left text-gray-700">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-100 border-b">
+                <tr>
+                    <th class="px-6 py-3">ID</th>
+                    <th class="px-6 py-3">Nombre Completo</th>
+                    <th class="px-6 py-3">Correo Electrónico</th>
+                    <th class="px-6 py-3">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for alum in alumno %}
+                <tr class="bg-white border-b hover:bg-gray-50 transition">
+                    <td class="px-6 py-4 font-semibold">
+                        {{ alum.id }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ alum.nombre }} {{ alum.apaterno }}
+                    </td>
+                    <td class="px-6 py-4">
+                        {{ alum.email }}
+                    </td>
+                    <td class="px-6 py-4">
+                        <a href="detalles?id={{ alum.id }}"
+                           class="text-blue-600 hover:underline font-medium">
+                            Ver detalles
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="px-6 py-10 text-center text-gray-500 italic">
+                        No hay alumnos registrados actualmente.
+                    </td>
+                </tr>
                 {% endfor %}
-            {% endif %}
-        </div>
-
-        <div class="relative z-0 w-full mb-5 group">
-            {{ form.apaterno(id="floating_last_name", class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer", placeholder=" ") }}
-            <label for="floating_last_name" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Apellido Paterno</label>
-            
-            {% if form.apaterno.errors %}
-                {% for error in form.apaterno.errors %}
-                    <p class="text-red-500 text-xs mt-1">{{ error }}</p>
-                {% endfor %}
-            {% endif %}
-        </div>
-
-        <div class="relative z-0 w-full mb-5 group">
-            {{ form.correo(id="floating_email", class="block py-2.5 px-0 w-full text-sm text-heading bg-transparent border-0 border-b-2 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer", placeholder=" ") }}
-            <label for="floating_email" class="absolute text-sm text-body duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Email address</label>
-            
-            {% if form.correo.errors %}
-                {% for error in form.correo.errors %}
-                    <p class="text-red-500 text-xs mt-1">{{ error }}</p>
-                {% endfor %}
-            {% endif %}
-        </div>
-
-        <div class="flex items-center gap-4">
-            <button type="submit" class="text-white bg-brand hover:bg-brand-strong focus:ring-4 focus:ring-brand-medium font-medium rounded-base text-sm px-5 py-2.5 text-center">
-                Guardar Alumno
-            </button>
-            <a href="{{ url_for('index') }}" class="text-gray-500 hover:text-gray-700 text-sm font-medium">
-                Cancelar y volver
-            </a>
-        </div>
-    </form>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 {% endblock %}
