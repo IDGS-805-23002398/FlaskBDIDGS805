@@ -1,8 +1,18 @@
+<<<<<<< HEAD
+=======
+{%macro datos(name,placeholder,type='text')%}
+ 
+<p><input name="{{name}}" type="{{type}}" placeholder="{{placeholder}}" > </p>
+ 
+{%endmacro%}
+ 
+>>>>>>> 9196a9e6e0165f67920910308665df1e9ee3db2a
 {%macro camposNuevos(field) %}
 <h2 class="font-bold text-gray-800">{{field.label}}</h2>
 <dd>{{field(**kwargs) | safe}}</dd>
 {%if field.errors%}
 <ul>
+<<<<<<< HEAD
 	{%for error in field.errors%}
 	<li style="color: red">{{error}}</li>
 	{%endfor%}
@@ -10,3 +20,12 @@
 
 {%endif%} {%endmacro%}
 
+=======
+    {%for error in field.errors%}
+        <li style="color: red;">{{error}}</li>
+    {%endfor%}
+</ul>
+ 
+{%endif%}
+{%endmacro%}
+>>>>>>> 9196a9e6e0165f67920910308665df1e9ee3db2a

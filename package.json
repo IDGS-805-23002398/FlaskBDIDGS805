@@ -1,7 +1,12 @@
 {
   "devDependencies": {
+<<<<<<< HEAD
     "@tailwindcss/cli": "^4.2.0",
     "tailwindcss": "^4.2.0"
+=======
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+>>>>>>> 9196a9e6e0165f67920910308665df1e9ee3db2a
   },
   "dependencies": {
     "flowbite": "^4.0.1"
